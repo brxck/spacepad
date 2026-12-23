@@ -1,0 +1,15 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+apps="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+mkdir -p "$apps"
+cat > "$apps/spacepad.desktop" <<EOF
+[Desktop Entry]
+Name=SpacePad
+Comment=Map SpaceMouse motion to a gamepad or keyboard
+Exec="$PWD/run"
+Icon=input-gaming
+Type=Application
+Categories=Game;
+Terminal=false
+EOF

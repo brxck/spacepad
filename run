@@ -1,0 +1,21 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$0")"
+/usr/bin/python3 - <<'PY'
+import os
+from mapper import devices
+from evdev import InputDevice
+print('Virtual output /dev/uinput writable:', os.access('/dev/uinput', os.W_OK))
+found = list(devices())
+if not found:
+    print('No supported SpaceMouse found. Try the USB cable.')
+for path,name in found:
+    print(name,path)
+    try:
+        d = InputDevice(path)
+        print('Axis ranges:',[(d.absinfo(i).min,d.absinfo(i).max) for i in range(6)])
+        d.close()
+    except OSError as exc:
+        print(exc)
+PY
+exec /usr/bin/python3 spacepad.py
